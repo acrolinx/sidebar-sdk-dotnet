@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
-using System.Web;
+using System.Net;
 
 namespace Acrolinx.Sdk.Sidebar.Util.Changetracking
 {
@@ -57,7 +57,7 @@ namespace Acrolinx.Sdk.Sidebar.Util.Changetracking
                 int offset = m.Index;
                 string tagOrEntity = m.Value;
                 string rep = tagOrEntity.StartsWith("&") ?
-                                HttpUtility.HtmlDecode(tagOrEntity) :
+                                WebUtility.HtmlDecode(tagOrEntity) :
                                 getTagReplacement(tagOrEntity);
 
                 currentDiffOffset -= tagOrEntity.Length - rep.Length;

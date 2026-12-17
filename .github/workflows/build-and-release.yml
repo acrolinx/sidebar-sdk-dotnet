@@ -35,7 +35,11 @@ jobs:
       - name: Install .NET
         uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: 9
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+            11.0.x
 
       - name: Nuget restore
         uses: nuget/setup-nuget@v4
@@ -111,7 +115,7 @@ jobs:
           DIGICERT_CERTIFICATE_FINGERPRINT: ${{ secrets.DIGICERT_CERTIFICATE_FINGERPRINT }}
         run: |
           Write-Host "Signing the binaries using signtool.exe"
-          $frameworks = @("net8.0-windows", "net9.0-windows", "net472")
+          $frameworks = @("net8.0-windows", "net9.0-windows", "net10.0-windows", "net11.0-windows", "net472")
           foreach ($framework in $frameworks) {
             Write-Host "Signing $env:BINARYDIR\$framework\Acrolinx.Sidebar.dll"
             & signtool.exe sign /tr http://timestamp.digicert.com /td SHA256 /fd SHA256 /sha1 $env:DIGICERT_CERTIFICATE_FINGERPRINT "$env:BINARYDIR\$framework\Acrolinx.Sidebar.dll"
